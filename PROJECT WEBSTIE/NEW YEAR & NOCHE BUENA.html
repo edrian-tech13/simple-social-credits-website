@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>My New Year & Noche Buena</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    height:100vh;
+    overflow:hidden;
+    background:#000;
+}
+
+.container{
+    display:flex;
+    height:100vh;
+    width:100%;
+    position:relative;
+}
+
+.section{
+    flex:1;
+    position:relative;
+    overflow:hidden;
+    transition:all .6s ease;
+}
+
+.section img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    filter:brightness(.7);
+    transition:transform 1.2s ease, filter .6s ease;
+}
+
+.section:hover img{
+    transform:scale(1.08);
+    filter:brightness(.9);
+}
+
+.overlay{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(to top, rgba(0,0,0,.7), rgba(0,0,0,.1));
+}
+
+.label{
+    position:absolute;
+    bottom:40px;
+    left:40px;
+    color:white;
+    font-size:28px;
+    font-weight:700;
+    letter-spacing:1px;
+    opacity:.85;
+}
+
+.center-box{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+    color:white;
+    backdrop-filter:blur(12px);
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.2);
+    padding:40px 60px;
+    border-radius:18px;
+    box-shadow:0 20px 60px rgba(0,0,0,.5);
+    animation:fadeUp 1s ease;
+}
+
+.center-box h1{
+    font-weight:700;
+    font-size:34px;
+    margin-bottom:20px;
+}
+
+.next-btn{
+    padding:12px 34px;
+    font-size:16px;
+    border-radius:50px;
+    border:none;
+    cursor:pointer;
+    font-weight:600;
+    letter-spacing:1px;
+    background:linear-gradient(45deg,#88ff8e,#5e54b8);
+    color:#000;
+    transition:all .3s ease;
+}
+
+.next-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 8px 25px rgba(214, 214, 214, 0.884);
+}
+
+.fade{
+    position:fixed;
+    inset:0;
+    background:white;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .7s ease;
+    z-index:100;
+}
+
+@keyframes fadeUp{
+    from{opacity:0; transform:translate(-50%,-30%);} 
+    to{opacity:1; transform:translate(-50%,-50%);} 
+}
+
+@media(max-width:900px){
+    .container{flex-direction:column;}
+    .label{font-size:20px; left:20px; bottom:20px;}
+    .center-box{width:85%; padding:30px;}
+    .center-box h1{font-size:26px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="section">
+        <img src="christmas.jpg" alt="NOCHE BUENA">
+        <div class="overlay"></div>
+        <div class="label">NOCHE BUENA</div>
+    </div>
+
+    <div class="section">
+        <img src="newyear.jpg" alt="NEW YEAR">
+        <div class="overlay"></div>
+        <div class="label">NEW YEAR</div>
+    </div>
+
+    <div class="center-box">
+        <h1>My New Year & Noche Buena</h1>
+        <button class="next-btn" id="nextBtn">Enter Story</button>
+    </div>
+</div>
+
+<div class="fade" id="fade"></div>
+
+<script>
+const nextBtn = document.getElementById('nextBtn');
+const fade = document.getElementById('fade');
+
+nextBtn.addEventListener('click', e => {
+    e.preventDefault();
+    fade.style.opacity = 1;
+    setTimeout(()=>{
+        window.location.href='nextpage.html';
+    },700);
+});
+</script>
+
+</body>
+</html>
